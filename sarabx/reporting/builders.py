@@ -108,6 +108,27 @@ def render_markdown_report(bundle: ReportBundle) -> str:
             ]
         )
 
+    lines.extend(
+        [
+            "## Developer Remediation Checklist",
+            "",
+            "- [ ] Apply context-aware output encoding (HTML, attribute, JS) for user inputs.",
+            (
+                "- [ ] Replace unsafe DOM sinks (`innerHTML`, `document.write`) "
+                "with `textContent` or vetted sanitization."
+            ),
+            (
+                "- [ ] Enforce a strict `Content-Security-Policy` header and "
+                "`X-Content-Type-Options: nosniff`."
+            ),
+            (
+                "- [ ] Use parameterized queries for all database access and "
+                "disable verbose DB error output."
+            ),
+            "",
+        ]
+    )
+
     return "\n".join(lines)
 
 
@@ -232,6 +253,18 @@ def render_html_report(bundle: ReportBundle) -> str:
   <section>
     <h2>Detailed Findings</h2>
     {findings_html}
+  </section>
+  <section>
+    <h2>Developer Remediation Checklist</h2>
+    <ul>
+      <li>Apply context-aware output encoding (HTML, attribute, JS) for user inputs.</li>
+      <li>Replace unsafe DOM sinks (<code>innerHTML</code>, <code>document.write</code>)
+          with <code>textContent</code> or vetted sanitization.</li>
+      <li>Enforce a strict <code>Content-Security-Policy</code> header and
+          <code>X-Content-Type-Options: nosniff</code>.</li>
+      <li>Use parameterized queries for all database access and disable verbose
+          DB error output.</li>
+    </ul>
   </section>
 </body>
 </html>

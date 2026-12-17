@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.8.0-111111?style=for-the-badge" alt="Version 1.8.0">
+  <img src="https://img.shields.io/badge/Version-1.8.3-111111?style=for-the-badge" alt="Version 1.8.3">
   <img src="https://img.shields.io/badge/Python-3.12%2B-222222?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+">
   <img src="https://img.shields.io/badge/Platform-Kali%20Linux-2b2b2b?style=for-the-badge&logo=kalilinux&logoColor=white" alt="Kali Linux">
   <img src="https://img.shields.io/badge/License-MIT-333333?style=for-the-badge" alt="MIT License">
@@ -110,7 +110,10 @@ sarabx scope show -c lab.json
 sarabx scope validate -c lab.json
 sarabx scope check http://127.0.0.1:8000/login -c lab.json
 
-# 3. Discover in-scope endpoints, forms, and GET/POST parameters
+# 3. Unified one-command audit (discovery + passive XSS + passive SQLi + reports)
+sarabx audit http://127.0.0.1:8000/ -c lab.json --max-depth 2 -o ./reports
+
+# 4. Or run individual modules (discovery, XSS, SQLi)
 sarabx discover http://127.0.0.1:8000/ -c lab.json --max-depth 2 --max-pages 50 --json-out discovery.json
 
 # 4. Run passive/static XSS & SQLi audits (offline file or in-scope URL)

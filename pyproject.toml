@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sarabx"
-version = "1.8.2"
+version = "1.8.3"
 description = "SARABX — Specialized Web Security Research Scanner for XSS and SQL Injection analysis"
 readme = "README.md"
 license = "MIT"
