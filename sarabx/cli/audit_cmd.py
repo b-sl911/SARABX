@@ -209,6 +209,28 @@ def audit_command(
         )
     )
 
+    if result.endpoints:
+        ep_table = Table(
+            title="[sarab.title]Discovered Endpoints & Input Parameters[/]",
+            border_style="sarab.border",
+            header_style="sarab.version",
+        )
+        ep_table.add_column("Method", style="sarab.title", no_wrap=True)
+        ep_table.add_column("URL", style="sarab.subtitle", overflow="fold")
+        ep_table.add_column("Parameters", style="sarab.focus")
+        ep_table.add_column("Status", style="sarab.version", justify="right")
+
+        for ep in result.endpoints:
+            ep_url_cell = (
+                f"[link={ep.url}]{ep.url}[/link]"
+                if ep.url.startswith(("http://", "https://"))
+                else ep.url
+            )
+            params_str = ", ".join(ep.parameters) if ep.parameters else "-"
+            status_str = str(ep.status_code) if ep.status_code is not None else "-"
+            ep_table.add_row(ep.method, ep_url_cell, params_str, status_str)
+        console.print(ep_table)
+
     if result.findings:
         table = Table(
             title="[sarab.title]Correlated Findings (Clickable URLs)[/]",
