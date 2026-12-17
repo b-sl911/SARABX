@@ -172,17 +172,22 @@ def findings_list_command(
     table.add_column("Type", style="sarab.focus", no_wrap=True)
     table.add_column("Severity", style="sarab.title", no_wrap=True)
     table.add_column("Conf", style="sarab.version", justify="right")
-    table.add_column("Location", style="sarab.subtitle")
+    table.add_column("Affected URL", style="sarab.subtitle", overflow="fold")
     table.add_column("Indicator", style="sarab.focus")
     table.add_column("Status", style="sarab.muted")
 
     for f in findings:
+        url_cell = (
+            f"[link={f.affected_url}]{f.affected_url}[/link]"
+            if f.affected_url.startswith(("http://", "https://"))
+            else f.affected_url
+        )
         table.add_row(
             f.finding_id,
             f.vulnerability_type.value,
             f.severity.value,
             f"{f.confidence_score:.2f}",
-            f.endpoint,
+            url_cell,
             f.parameter,
             f.verification_status.value,
         )

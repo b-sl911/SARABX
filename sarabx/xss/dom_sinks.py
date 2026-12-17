@@ -47,6 +47,7 @@ class DomSinkMatch(BaseModel):
     sources: list[str] = Field(default_factory=list)
     has_user_source: bool
     snippet: str
+    line_number: int = 1
 
 
 def _clean_snippet(body: str, start: int, end: int, radius: int = 55) -> str:
@@ -90,12 +91,15 @@ def analyze_dom_sinks(html: str, *, include_without_source: bool = False) -> lis
             if key in seen_keys:
                 continue
             seen_keys.add(key)
+            abs_offset = script_match.start(1) + sink_match.start()
+            line_num = html.count("\n", 0, abs_offset) + 1
             matches.append(
                 DomSinkMatch(
                     sink=sink_name,
                     sources=found_sources,
                     has_user_source=has_source,
                     snippet=_clean_snippet(body, sink_match.start(), sink_match.end()),
+                    line_number=line_num,
                 )
             )
 

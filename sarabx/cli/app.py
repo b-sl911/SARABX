@@ -10,6 +10,7 @@ from rich.table import Table
 
 from sarabx import __brand__, __focus__, __subtitle__, __title__, __version__
 from sarabx.branding import create_console, render_banner
+from sarabx.cli.audit_cmd import audit_command
 from sarabx.cli.discover_cmd import discover_command
 from sarabx.cli.findings_cmd import findings_app
 from sarabx.cli.report_cmd import report_command
@@ -32,6 +33,7 @@ app = typer.Typer(
 
 app.add_typer(scope_app, name="scope")
 app.add_typer(findings_app, name="findings")
+app.command("audit")(audit_command)
 app.command("discover")(discover_command)
 app.command("audit-xss")(audit_xss_command)
 app.command("audit-sqli")(audit_sqli_command)

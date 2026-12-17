@@ -10,7 +10,7 @@ __title__ = "SARABX"
 __brand__ = "SARAB"
 __subtitle__ = "WEB SECURITY RESEARCH"
 __focus__ = "XSS | SQL INJECTION"
-__version__ = "1.8.0"
+__version__ = "1.8.1"
 
 __all__ = [
     "__brand__",

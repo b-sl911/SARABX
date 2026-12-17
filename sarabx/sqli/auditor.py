@@ -69,7 +69,7 @@ class PassiveSqliAuditor:
             )
             status_note = f" (HTTP {status_code})" if status_code is not None else ""
             evidence = (
-                f"Detected {match.engine.value} error signature "
+                f"Line {match.line_number}: detected {match.engine.value} error signature "
                 f"[{match.pattern_name}]{status_note}: "
                 f"{match.matched_text!r}. Snippet: {match.snippet}"
             )

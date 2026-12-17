@@ -87,6 +87,11 @@ def render_markdown_report(bundle: ReportBundle) -> str:
         return "\n".join(lines)
 
     for idx, f in enumerate(bundle.findings, start=1):
+        md_url = (
+            f"[{f.affected_url}]({f.affected_url})"
+            if f.affected_url.startswith(("http://", "https://"))
+            else f"`{f.affected_url}`"
+        )
         lines.extend(
             [
                 f"### {idx}. [{f.severity.value}] {f.vulnerability_type.value} — `{f.endpoint}`",
@@ -94,7 +99,7 @@ def render_markdown_report(bundle: ReportBundle) -> str:
                 f"- **Finding ID:** `{f.finding_id}`",
                 f"- **Verification Status:** `{f.verification_status.value}`",
                 f"- **Confidence Score:** `{f.confidence_score:.2f}`",
-                f"- **Affected URL:** `{f.affected_url}`",
+                f"- **Affected URL:** {md_url}",
                 f"- **Method & Indicator:** `{f.http_method}` / `{f.parameter}`",
                 f"- **Detection Technique:** {f.detection_technique}",
                 f"- **Evidence:** `{f.evidence}`",
@@ -138,6 +143,13 @@ def render_html_report(bundle: ReportBundle) -> str:
 
     finding_cards: list[str] = []
     for idx, f in enumerate(bundle.findings, start=1):
+        escaped_url = esc(f.affected_url)
+        url_html = (
+            f'<a href="{escaped_url}" target="_blank" rel="noopener noreferrer">'
+            f"<code>{escaped_url}</code></a>"
+            if f.affected_url.startswith(("http://", "https://"))
+            else f"<code>{escaped_url}</code>"
+        )
         finding_cards.append(
             "<article class='card'>"
             f"<h3>{idx}. [{esc(f.severity.value)}] {esc(f.vulnerability_type.value)} "
@@ -146,7 +158,7 @@ def render_html_report(bundle: ReportBundle) -> str:
             f"<dt>Finding ID</dt><dd><code>{esc(f.finding_id)}</code></dd>"
             f"<dt>Verification</dt><dd>{esc(f.verification_status.value)}</dd>"
             f"<dt>Confidence</dt><dd>{f.confidence_score:.2f}</dd>"
-            f"<dt>Affected URL</dt><dd><code>{esc(f.affected_url)}</code></dd>"
+            f"<dt>Affected URL</dt><dd>{url_html}</dd>"
             f"<dt>Method / Indicator</dt><dd><code>{esc(f.http_method)}</code> / "
             f"<code>{esc(f.parameter)}</code></dd>"
             f"<dt>Technique</dt><dd>{esc(f.detection_technique)}</dd>"

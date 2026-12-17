@@ -93,14 +93,19 @@ def _render_sqli_result(result: PassiveSqliResult, target_label: str) -> None:
         header_style="sarab.version",
     )
     table.add_column("Severity", style="sarab.title", no_wrap=True)
-    table.add_column("Location", style="sarab.subtitle")
+    table.add_column("Affected URL", style="sarab.subtitle", overflow="fold")
     table.add_column("Engine", style="sarab.focus")
     table.add_column("Status", style="sarab.version")
 
     for finding in result.findings:
+        url_cell = (
+            f"[link={finding.affected_url}]{finding.affected_url}[/link]"
+            if finding.affected_url.startswith(("http://", "https://"))
+            else finding.affected_url
+        )
         table.add_row(
             finding.severity.value,
-            finding.endpoint,
+            url_cell,
             finding.parameter,
             finding.verification_status.value,
         )

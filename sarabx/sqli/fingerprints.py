@@ -34,6 +34,7 @@ class SqlErrorMatch(BaseModel):
     matched_text: str
     snippet: str
     confidence_score: float
+    line_number: int = 1
 
 
 _SQL_ERROR_PATTERNS: tuple[tuple[DatabaseEngine, str, re.Pattern[str], float], ...] = (
@@ -163,6 +164,7 @@ def detect_sql_errors(text: str) -> list[SqlErrorMatch]:
         if found is None or pattern_name in seen_patterns:
             continue
         seen_patterns.add(pattern_name)
+        line_num = text.count("\n", 0, found.start()) + 1
         matches.append(
             SqlErrorMatch(
                 engine=engine,
@@ -170,6 +172,7 @@ def detect_sql_errors(text: str) -> list[SqlErrorMatch]:
                 matched_text=found.group(0),
                 snippet=_clean_snippet(text, found.start(), found.end()),
                 confidence_score=confidence,
+                line_number=line_num,
             )
         )
 

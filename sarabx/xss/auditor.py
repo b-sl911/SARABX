@@ -84,16 +84,18 @@ class PassiveXssAuditor:
                     confidence = 0.65
                     status = VerificationStatus.POTENTIAL
                     evidence = (
-                        f"Inline script references DOM source(s) [{sources_str}] alongside "
-                        f"dangerous sink '{match.sink}'. Snippet: {match.snippet}"
+                        f"Line {match.line_number}: inline script references DOM source(s) "
+                        f"[{sources_str}] alongside dangerous sink '{match.sink}'. "
+                        f"Snippet: {match.snippet}"
                     )
                 else:
                     severity = Severity.LOW
                     confidence = 0.35
                     status = VerificationStatus.INCONCLUSIVE
                     evidence = (
-                        f"Inline script uses dangerous DOM sink '{match.sink}' "
-                        f"(no obvious DOM source in same block). Snippet: {match.snippet}"
+                        f"Line {match.line_number}: inline script uses dangerous DOM sink "
+                        f"'{match.sink}' (no obvious DOM source in same block). "
+                        f"Snippet: {match.snippet}"
                     )
 
                 findings.append(
